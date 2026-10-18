@@ -1,4 +1,4 @@
-# Stock Vision — Real-Time Stock Market Dashboard.
+# Stock Vision — Real-Time Stock Market Dashboard
 
 ![React](https://img.shields.io/badge/React-Frontend-blue)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6-yellow)
