@@ -1,8 +1,5 @@
-const API_KEY = import.meta.env.VITE_API_KEY;
-const BASE_URL = 'https://finnhub.io/api/v1';
-
 export async function fetchQuote(symbol) {
-  const res = await fetch(`${BASE_URL}/quote?symbol=${symbol}&token=${API_KEY}`);
+  const res = await fetch(`/api/finnhub?type=quote&symbol=${symbol}`);
   if (!res.ok) throw new Error(`Finnhub error for ${symbol}`);
   const data = await res.json();
   return {
@@ -103,7 +100,7 @@ export async function fetchPortfolioStats(availableCash = 24500) {
 }
 
 export async function fetchMarketNews() {
-  const res = await fetch(`${BASE_URL}/news?category=general&token=${API_KEY}`);
+  const res = await fetch('/api/finnhub?type=news');
   if (!res.ok) throw new Error('Failed to fetch news');
   const articles = await res.json();
 

@@ -20,10 +20,6 @@ export default function Dashboard({ userProfile, setUserProfile, searchQuery = '
   const [apiNotice, setApiNotice] = useState('');
 
   useEffect(() => {
-    if (!import.meta.env.VITE_API_KEY) {
-      setApiNotice('Live market data is unavailable because VITE_API_KEY is missing. Showing demo data.');
-    }
-
     // Fire all three in parallel
     fetchMarketOverview()
       .then(data => setMarketOverview(data))
