@@ -16,6 +16,19 @@ const TOOLS = [
   { icon: FiMoon, title: 'Dark mode', text: 'Switch themes from the top bar.' },
 ];
 
+const STEPS = [
+  { title: 'Sign in', text: 'This is a demo login, so no real account is created.' },
+  { title: 'Check the market', text: 'See index ETFs, top movers and headlines on your dashboard.' },
+  { title: 'Log your trades', text: 'Add buys and sells. They stay saved in this browser.' },
+];
+
+const FAQS = [
+  { q: 'Is the price data real?', a: 'Quotes and news come from the Finnhub API. Some portfolio figures, charts and alerts use sample data.' },
+  { q: 'Where is my data saved?', a: 'In your browser’s local storage. It does not sync to other devices.' },
+  { q: 'Can I buy stocks here?', a: 'No. Stock Vision is a demo for tracking and learning, not a broker.' },
+  { q: 'What is it built with?', a: 'React, Vite, Bootstrap, Recharts and Framer Motion.' },
+];
+
 // Decorative candlesticks: [x, wickTop, wickBottom, bodyTop, bodyHeight]
 const CANDLES = [
   [20, 190, 290, 215, 50], [70, 170, 265, 185, 55], [120, 180, 270, 200, 45],
@@ -95,6 +108,30 @@ export default function Landing({ onStart }) {
             </article>
           ))}
         </div>
+      </section>
+
+      <section className="lp-steps">
+        <div className="lp-wrap">
+          <h2>How it works</h2>
+          <ol>
+            {STEPS.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="lp-wrap lp-faq">
+        <h2>Questions</h2>
+        {FAQS.map(({ q, a }) => (
+          <details key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
       </section>
 
       <footer className="lp-footer">

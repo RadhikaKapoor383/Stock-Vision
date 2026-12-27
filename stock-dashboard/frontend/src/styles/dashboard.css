@@ -402,3 +402,9 @@ h6 {
 }
 /* Dark sage buttons need dark text */
 [data-theme="dark"] .btn-premium-primary { color: #23211e !important; }
+
+/* Small theme motion */
+@media (prefers-reduced-motion: no-preference) {
+  body, .premium-card { transition: background-color 0.3s, color 0.3s, border-color 0.3s, transform 0.2s; }
+  .premium-card:hover { transform: translateY(-3px); }
+}
