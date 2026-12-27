@@ -6,17 +6,17 @@
   --font-family: 'Inter', sans-serif;
 
   /* Colors - Light Theme */
-  --bg-primary: #f8f9fa;
+  --bg-primary: #f6f4ef;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #f1f3f7;
-  --accent-purple: #8B5CF6;
-  --accent-purple-hover: #7c3aed;
-  --accent-purple-light: rgba(139, 92, 246, 0.08);
-  --accent-purple-light-hover: rgba(139, 92, 246, 0.15);
-  --text-primary: #1f2937;
-  --text-secondary: #4b5563;
-  --text-light: #9ca3af;
-  --border-color: #e5e7eb;
+  --bg-tertiary: #e8e2d8;
+  --accent-purple: #5f6b52;
+  --accent-purple-hover: #4c5741;
+  --accent-purple-light: rgba(95, 107, 82, 0.08);
+  --accent-purple-light-hover: rgba(95, 107, 82, 0.15);
+  --text-primary: #2f2c28;
+  --text-secondary: #635d55;
+  --text-light: #8c857c;
+  --border-color: #e2d9c9;
   --green-success: #10B981;
   --green-success-light: rgba(16, 185, 129, 0.1);
   --red-danger: #ef4444;
@@ -27,7 +27,7 @@
   /* Shadows */
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-  --shadow-lg: 0 10px 15px -3px rgba(139, 92, 246, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+  --shadow-lg: 0 10px 15px -3px rgba(95, 107, 82, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
 
   /* Spacing & Layout */
   --sidebar-width: 260px;
@@ -44,17 +44,17 @@
 
 [data-theme="dark"] {
   /* Colors - Dark Theme */
-  --bg-primary: #0b0f19;
-  --bg-secondary: #131a26;
-  --bg-tertiary: #1e293b;
-  --accent-purple: #a78bfa;
-  --accent-purple-hover: #c084fc;
-  --accent-purple-light: rgba(167, 139, 250, 0.12);
-  --accent-purple-light-hover: rgba(167, 139, 250, 0.2);
-  --text-primary: #f3f4f6;
-  --text-secondary: #9ca3af;
-  --text-light: #6b7280;
-  --border-color: #223047;
+  --bg-primary: #23211e;
+  --bg-secondary: #2d2a26;
+  --bg-tertiary: #3a3631;
+  --accent-purple: #a9b39b;
+  --accent-purple-hover: #bcc5af;
+  --accent-purple-light: rgba(169, 179, 155, 0.12);
+  --accent-purple-light-hover: rgba(169, 179, 155, 0.2);
+  --text-primary: #f2efe9;
+  --text-secondary: #bdb6ab;
+  --text-light: #8f887e;
+  --border-color: #46413a;
   --green-success: #34d399;
   --green-success-light: rgba(52, 211, 153, 0.12);
   --red-danger: #f87171;
@@ -195,7 +195,7 @@ h6 {
 .premium-card:hover {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
-  border-color: rgba(139, 92, 246, 0.2);
+  border-color: rgba(95, 107, 82, 0.2);
 }
 
 /* Custom buttons */
@@ -206,14 +206,14 @@ h6 {
   border-radius: var(--border-radius-md);
   padding: 10px 20px;
   font-weight: 500;
-  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.2);
+  box-shadow: 0 4px 12px rgba(95, 107, 82, 0.2);
   transition: all var(--transition-fast);
 }
 
 .btn-premium-primary:hover {
   background-color: var(--accent-purple-hover);
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(139, 92, 246, 0.3);
+  box-shadow: 0 6px 16px rgba(95, 107, 82, 0.3);
 }
 
 .btn-premium-outline {
@@ -298,8 +298,8 @@ h6 {
   align-items: center;
   min-height: 100vh;
   width: 100%;
-  background: radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 40%),
+  background: radial-gradient(circle at 10% 20%, rgba(95, 107, 82, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(95, 107, 82, 0.05) 0%, transparent 40%),
     var(--bg-primary);
 }
 
@@ -400,3 +400,5 @@ h6 {
   font-size: 0.9rem;
   border: 1px solid var(--border-color);
 }
+/* Dark sage buttons need dark text */
+[data-theme="dark"] .btn-premium-primary { color: #23211e !important; }

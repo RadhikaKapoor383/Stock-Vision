@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Sidebar from './components/Sidebar';
 import Navbar from './components/Navbar';
 import Login from './pages/Login';
+import Landing from './pages/Landing';
 import Dashboard from './pages/Dashboard';
 import ProfileSettings from './pages/ProfileSettings';
 import WatchlistTable from './components/WatchlistTable';
@@ -63,6 +64,8 @@ export default function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(() => {
     return localStorage.getItem('isLoggedIn') === 'true';
   });
+
+  const [showLogin, setShowLogin] = useState(false);
 
   const [activeAccount, setActiveAccount] = useState(() => {
     const storedEmail = localStorage.getItem('activeAccount');
@@ -166,6 +169,7 @@ export default function App() {
 
   const handleLogout = () => {
     setIsLoggedIn(false);
+    setShowLogin(false);
     localStorage.setItem('isLoggedIn', 'false');
     localStorage.removeItem('activeAccount');
     localStorage.removeItem('activeTab');
@@ -391,7 +395,17 @@ export default function App() {
   };
 
   if (!isLoggedIn) {
-    return <Login onLogin={handleLogin} onSignUp={handleSignUp} />;
+    if (!showLogin) {
+      return <Landing onStart={() => setShowLogin(true)} />;
+    }
+    return (
+      <>
+        <button type="button" className="btn btn-premium-outline lp-back" onClick={() => setShowLogin(false)}>
+          Back to home
+        </button>
+        <Login onLogin={handleLogin} onSignUp={handleSignUp} />
+      </>
+    );
   }
 
   return (
